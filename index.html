@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Моє CV - Лабораторна 4</title>
+    <style>
+        /* ================= БАЗОВІ СТИЛІ ================= */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s; /* Плавний перехід для темної теми */
+        }
+
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            display: flex;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px dashed #999;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        aside.sidebar {
+            width: 30%;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-right: 1px dashed #999;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        main.main-content {
+            width: 70%;
+            padding: 20px;
+        }
+
+        section.dashed-box {
+            border: 1px dashed #777;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: #fff;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        header { text-align: center; margin-bottom: 25px; position: relative; }
+        header h1 { color: #4b0082; margin: 0; font-size: 32px; transition: color 0.3s; }
+        h2 { color: #4b0082; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid #ddd; padding-bottom: 5px; font-size: 20px; transition: color 0.3s; }
+        p { margin: 0 0 10px 0; }
+        img { display: block; width: 100%; border-radius: 4px; }
+        ul { list-style-type: none; padding-left: 0; margin: 0; }
+        li { margin-bottom: 10px; position: relative; padding-left: 15px; }
+        li::before { content: "\2022"; color: #4b0082; position: absolute; left: 0; font-weight: bold; transition: color 0.3s; }
+        a { color: #4b0082; text-decoration: none; font-weight: bold; transition: color 0.3s; }
+        a:hover { text-decoration: underline; }
+
+        /* ================= СТИЛІ ДЛЯ НОВОГО ФУНКЦІОНАЛУ ================= */
+        
+        /* Кнопка перемикання теми */
+        .theme-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 8px 12px;
+            cursor: pointer;
+            background-color: #4b0082;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+
+        /* Темна тема */
+        body.dark-theme { background-color: #1a1a1a; color: #ddd; }
+        body.dark-theme .cv-container, body.dark-theme section.dashed-box { background-color: #2d2d2d; border-color: #555; }
+        body.dark-theme aside.sidebar { background-color: #252525; border-color: #555; }
+        body.dark-theme h1, body.dark-theme h2, body.dark-theme a, body.dark-theme li::before { color: #b388ff; border-color: #555;}
+        body.dark-theme .theme-btn { background-color: #b388ff; color: #1a1a1a; }
+
+        /* Футер для LocalStorage */
+        footer {
+            max-width: 900px;
+            margin: 20px auto 0 auto;
+            text-align: center;
+            padding: 10px;
+            font-size: 14px;
+            color: #666;
+            border: 1px dashed #999;
+            background-color: #fff;
+        }
+        body.dark-theme footer { background-color: #2d2d2d; color: #aaa; border-color: #555; }
+
+        /* Коментарі */
+        .comment-item { border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px; }
+        .comment-item:last-child { border-bottom: none; }
+        .comment-email { font-weight: bold; font-size: 14px; color: #555; }
+        body.dark-theme .comment-email { color: #aaa; }
+
+        /* Модальне вікно форми */
+        .modal {
+            display: none; /* Приховано за замовчуванням */
+            position: fixed; z-index: 1000; left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.6);
+        }
+        .modal-content {
+            background-color: #fff; margin: 10% auto; padding: 20px;
+            border-radius: 8px; width: 80%; max-width: 400px;
+            position: relative;
+        }
+        body.dark-theme .modal-content { background-color: #2d2d2d; color: #ddd; }
+        .close-btn {
+            color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer;
+        }
+        .close-btn:hover { color: #000; }
+        
+        .feedback-form { display: flex; flex-direction: column; gap: 15px; margin-top: 15px;}
+        .feedback-form input, .feedback-form textarea {
+            padding: 10px; border: 1px solid #ccc; border-radius: 4px; width: 93%;
+        }
+        .feedback-form button {
+            padding: 10px; background-color: #4b0082; color: white; border: none; border-radius: 4px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cv-container">
+        
+        <aside class="sidebar">
+            <section class="dashed-box">
+                <img src="moya_specialnist.jfif" alt="Моя спеціальність">
+            </section>
+            
+            <section class="dashed-box">
+                <h2>Навички</h2>
+                <ul>
+                    <li>Базове розуміння роботи комп'ютера</li>
+                    <li>Вивчаю HTML, CSS, JS та роботу з Git</li>
+                    <li>Знання таких мов: Python і C#</li>
+                    <li>Вміння гуглити проблеми (важливо!)</li>
+                </ul>
+            </section>
+        </aside>
+
+        <main class="main-content">
+            
+            <header>
+                <h1>Іщак Юрій Львович</h1>
+                <button class="theme-btn" id="themeToggleBtn">Змінити тему</button>
+            </header>
+            
+            <section class="dashed-box">
+                <h2>Ціль</h2>
+                <p>Студент спеціальності "Кібербезпека та захист інформації". Шукаю можливості для вивчення веб-програмування.</p>
+            </section>
+
+            <section class="dashed-box">
+                <h2>Контактна інформація</h2>
+                <ul>
+                    <li><strong>Телефон:</strong> +380 63 652 36 78</li>
+                    <li><strong>Email:</strong> <a href="mailto:yurii.ishchak.kb.2024@lpnu.ua">yurii.ishchak.kb.2024@lpnu.ua</a></li>
+                </ul>
+            </section>
+
+            <section class="dashed-box">
+                <h2>Відгуки роботодавців</h2>
+                <div id="commentsContainer">Завантаження коментарів...</div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer id="sysInfoFooter"></footer>
+
+    <div id="feedbackModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h2>Зворотній зв'язок</h2>
+            
+            <form class="feedback-form" action="https://formspree.io/f/mbdpdldo" method="POST">
+                <input type="text" name="name" placeholder="Ваше ім'я" required>
+                <input type="email" name="email" placeholder="Ваш Email" required>
+                <input type="tel" name="phone" placeholder="Номер телефону" required>
+                <textarea name="message" rows="4" placeholder="Ваше повідомлення" required></textarea>
+                <button type="submit">Відправити</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* ================= 1. ДЕННИЙ/НІЧНИЙ РЕЖИМ ================= */
+            const body = document.body;
+            const themeBtn = document.getElementById('themeToggleBtn');
+            const currentHour = new Date().getHours();
+
+            // Автоматичне перемикання (Денна 07:00-21:00, інакше Нічна)
+            if (currentHour < 7 || currentHour >= 21) {
+                body.classList.add('dark-theme');
+            }
+
+            // Перемикач по кнопці
+            themeBtn.addEventListener('click', () => {
+                body.classList.toggle('dark-theme');
+            });
+
+            /* ================= 2. ЗБЕРЕЖЕННЯ ДАНИХ У LOCALSTORAGE ================= */
+            // Визначаємо інформацію про систему
+            const userAgent = navigator.userAgent;
+            let os = "Невідома ОС";
+            if (userAgent.includes("Win")) os = "Windows";
+            else if (userAgent.includes("Mac")) os = "MacOS";
+            else if (userAgent.includes("Linux")) os = "Linux";
+            else if (userAgent.includes("Android")) os = "Android";
+            else if (userAgent.includes("like Mac")) os = "iOS";
+
+            let browser = "Невідомий браузер";
+            if (userAgent.includes("Firefox")) browser = "Firefox";
+            else if (userAgent.includes("OPR") || userAgent.includes("Opera")) browser = "Opera";
+            else if (userAgent.includes("Edg")) browser = "Edge";
+            else if (userAgent.includes("Chrome")) browser = "Chrome";
+            else if (userAgent.includes("Safari")) browser = "Safari";
+
+            const sysInfoString = `ОС: ${os} | Браузер: ${browser}`;
+            
+            // Зберігаємо в localStorage
+            localStorage.setItem('userSystemInfo', sysInfoString);
+
+            // Виводимо у футер
+            document.getElementById('sysInfoFooter').innerText = "Система користувача: " + localStorage.getItem('userSystemInfo');
+
+            /* ================= 3. ВІДОБРАЖЕННЯ ДИНАМІЧНОГО ВМІСТУ (FETCH) ================= */
+            const variantNumber = 11; // <--- ЗАМІНИ НА СВІЙ НОМЕР ВАРІАНТУ!
+            const apiUrl = `https://jsonplaceholder.typicode.com/posts/${variantNumber}/comments`;
+            const commentsContainer = document.getElementById('commentsContainer');
+
+            fetch(apiUrl)
+                .then(response => response.json())
+                .then(comments => {
+                    commentsContainer.innerHTML = ''; // Очищаємо текст "Завантаження"
+                    comments.forEach(comment => {
+                        // Створюємо HTML структуру для кожного коментаря
+                        const div = document.createElement('div');
+                        div.className = 'comment-item';
+                        div.innerHTML = `
+                            <div class="comment-email">${comment.email}</div>
+                            <p>${comment.body}</p>
+                        `;
+                        commentsContainer.appendChild(div);
+                    });
+                })
+                .catch(error => {
+                    commentsContainer.innerHTML = '<p style="color:red;">Помилка завантаження коментарів.</p>';
+                    console.error('Fetch error:', error);
+                });
+
+            /* ================= 4. МОДАЛЬНЕ ВІКНО ЧЕРЕЗ 1 ХВИЛИНУ ================= */
+            const modal = document.getElementById('feedbackModal');
+            const closeBtn = document.getElementById('closeModal');
+
+            // Показуємо через 60 секунд (60000 мс)
+            setTimeout(() => {
+                modal.style.display = 'block';
+            }, 60000); 
+
+            // Закриття по хрестику
+            closeBtn.onclick = () => {
+                modal.style.display = "none";
+            }
+
+            // Закриття при кліку поза вікном
+            window.onclick = (event) => {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+        });
+    </script>
+</body>
+</html>
